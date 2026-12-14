@@ -8,11 +8,6 @@ btn.addEventListener('click', () => {
 
 document.querySelectorAll('.year').forEach(el => el.textContent = new Date().getFullYear());
 
-const io = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
 // Contact form: preselect interest from ?interest=, then send via FormSubmit's AJAX endpoint.
 const form = document.querySelector('form');
 if (form) {
